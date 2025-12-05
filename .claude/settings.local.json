@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(./mvnw clean test:*)",
+      "WebSearch",
+      "WebFetch(domain:www.danvega.dev)",
+      "Bash(cat:*)",
+      "Bash(timeout 10 ./mvnw:*)",
+      "Bash(./mvnw test:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

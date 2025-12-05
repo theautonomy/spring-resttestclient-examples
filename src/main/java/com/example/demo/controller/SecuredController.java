@@ -1,13 +1,14 @@
 package com.example.demo.controller;
 
-import com.example.demo.model.Message;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import com.example.demo.model.Message;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/secured")
@@ -27,20 +28,16 @@ public class SecuredController {
 
     @GetMapping("/messages/{id}")
     public ResponseEntity<Message> getSecureMessageById(@PathVariable Long id) {
-        Optional<Message> message = secureMessages.stream()
-                .filter(m -> m.id().equals(id))
-                .findFirst();
-        return message.map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        Optional<Message> message =
+                secureMessages.stream().filter(m -> m.id().equals(id)).findFirst();
+        return message.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping("/messages")
     public ResponseEntity<Message> createSecureMessage(@RequestBody Message message) {
-        Message newMessage = new Message(
-                (long) (secureMessages.size() + 1),
-                message.content(),
-                message.author()
-        );
+        Message newMessage =
+                new Message(
+                        (long) (secureMessages.size() + 1), message.content(), message.author());
         secureMessages.add(newMessage);
         return ResponseEntity.status(HttpStatus.CREATED).body(newMessage);
     }

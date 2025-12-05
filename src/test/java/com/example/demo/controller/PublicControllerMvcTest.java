@@ -7,8 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
@@ -16,8 +16,7 @@ import org.springframework.web.context.WebApplicationContext;
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class PublicControllerMvcTest {
 
-    @Autowired
-    private WebApplicationContext webApplicationContext;
+    @Autowired private WebApplicationContext webApplicationContext;
 
     private RestTestClient restTestClient;
 
@@ -31,26 +30,36 @@ class PublicControllerMvcTest {
     @Test
     @DisplayName("Should get all messages with MockMvc")
     void shouldGetAllMessagesWithMockMvc() {
-        restTestClient.get()
+        restTestClient
+                .get()
                 .uri("/api/public/messages")
                 .exchange()
-                .expectStatus().isOk()
-                .expectHeader().contentType(MediaType.APPLICATION_JSON)
+                .expectStatus()
+                .isOk()
+                .expectHeader()
+                .contentType(MediaType.APPLICATION_JSON)
                 .expectBody()
-                .jsonPath("$.length()").isEqualTo(3);
+                .jsonPath("$.length()")
+                .isEqualTo(3);
     }
 
     @Test
     @DisplayName("Should validate JSON response structure")
     void shouldValidateJsonResponseStructure() {
-        restTestClient.get()
+        restTestClient
+                .get()
                 .uri("/api/public/messages")
                 .exchange()
-                .expectStatus().isOk()
+                .expectStatus()
+                .isOk()
                 .expectBody()
-                .jsonPath("$").isArray()
-                .jsonPath("$[0].id").exists()
-                .jsonPath("$[0].content").exists()
-                .jsonPath("$[0].author").exists();
+                .jsonPath("$")
+                .isArray()
+                .jsonPath("$[0].id")
+                .exists()
+                .jsonPath("$[0].content")
+                .exists()
+                .jsonPath("$[0].author")
+                .exists();
     }
 }

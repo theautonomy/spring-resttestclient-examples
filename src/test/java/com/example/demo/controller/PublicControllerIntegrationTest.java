@@ -5,15 +5,14 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.web.context.WebApplicationContext;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.RestTestClient;
+import org.springframework.web.context.WebApplicationContext;
 
 @SpringBootTest
 class PublicControllerIntegrationTest {
 
-    @Autowired
-    private WebApplicationContext webApplicationContext;
+    @Autowired private WebApplicationContext webApplicationContext;
 
     private RestTestClient restTestClient;
 
@@ -26,33 +25,42 @@ class PublicControllerIntegrationTest {
     @Test
     @DisplayName("Should access public endpoints without authentication")
     void shouldAccessPublicEndpointsWithoutAuthentication() {
-        restTestClient.get()
+        restTestClient
+                .get()
                 .uri("/api/public/messages")
                 .exchange()
-                .expectStatus().isOk()
-                .expectHeader().contentType(MediaType.APPLICATION_JSON)
+                .expectStatus()
+                .isOk()
+                .expectHeader()
+                .contentType(MediaType.APPLICATION_JSON)
                 .expectBody()
-                .jsonPath("$.length()").isEqualTo(3);
+                .jsonPath("$.length()")
+                .isEqualTo(3);
     }
 
     @Test
     @DisplayName("Should create message through full application context")
     void shouldCreateMessageThroughFullContext() {
-        String requestBody = """
+        String requestBody =
+                """
                 {
                     "content": "Integration test message",
                     "author": "Integration Tester"
                 }
                 """;
 
-        restTestClient.post()
+        restTestClient
+                .post()
                 .uri("/api/public/messages")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(requestBody)
                 .exchange()
-                .expectStatus().isCreated()
+                .expectStatus()
+                .isCreated()
                 .expectBody()
-                .jsonPath("$.content").isEqualTo("Integration test message")
-                .jsonPath("$.author").isEqualTo("Integration Tester");
+                .jsonPath("$.content")
+                .isEqualTo("Integration test message")
+                .jsonPath("$.author")
+                .isEqualTo("Integration Tester");
     }
 }

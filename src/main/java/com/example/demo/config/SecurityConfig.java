@@ -20,31 +20,42 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-                .authorizeHttpRequests(auth -> auth
-                        // Public endpoints - no authentication required
-                        .requestMatchers("/api/public/**").permitAll()
+        http.authorizeHttpRequests(
+                        auth ->
+                                auth
+                                        // Public endpoints - no authentication required
+                                        .requestMatchers("/api/public/**")
+                                        .permitAll()
 
-                        // Secured endpoints - role-based access control
-                        // GET /api/secured/messages - accessible by USER, MANAGER, ADMIN
-                        .requestMatchers(HttpMethod.GET, "/api/secured/messages").hasAnyRole("USER", "MANAGER", "ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/api/secured/messages/**").hasAnyRole("USER", "MANAGER", "ADMIN")
+                                        // Secured endpoints - role-based access control
+                                        // GET /api/secured/messages - accessible by USER, MANAGER,
+                                        // ADMIN
+                                        .requestMatchers(HttpMethod.GET, "/api/secured/messages")
+                                        .hasAnyRole("USER", "MANAGER", "ADMIN")
+                                        .requestMatchers(HttpMethod.GET, "/api/secured/messages/**")
+                                        .hasAnyRole("USER", "MANAGER", "ADMIN")
 
-                        // POST /api/secured/messages - accessible by MANAGER, ADMIN
-                        .requestMatchers(HttpMethod.POST, "/api/secured/messages").hasAnyRole("MANAGER", "ADMIN")
+                                        // POST /api/secured/messages - accessible by MANAGER, ADMIN
+                                        .requestMatchers(HttpMethod.POST, "/api/secured/messages")
+                                        .hasAnyRole("MANAGER", "ADMIN")
 
-                        // DELETE /api/secured/messages/{id} - accessible by ADMIN only
-                        .requestMatchers(HttpMethod.DELETE, "/api/secured/messages/**").hasRole("ADMIN")
+                                        // DELETE /api/secured/messages/{id} - accessible by ADMIN
+                                        // only
+                                        .requestMatchers(
+                                                HttpMethod.DELETE, "/api/secured/messages/**")
+                                        .hasRole("ADMIN")
 
-                        // /api/secured/admin-only - accessible by ADMIN only
-                        .requestMatchers("/api/secured/admin-only").hasRole("ADMIN")
+                                        // /api/secured/admin-only - accessible by ADMIN only
+                                        .requestMatchers("/api/secured/admin-only")
+                                        .hasRole("ADMIN")
 
-                        // /api/secured/manager-only - accessible by MANAGER only
-                        .requestMatchers("/api/secured/manager-only").hasRole("MANAGER")
+                                        // /api/secured/manager-only - accessible by MANAGER only
+                                        .requestMatchers("/api/secured/manager-only")
+                                        .hasRole("MANAGER")
 
-                        // All other requests require authentication
-                        .anyRequest().authenticated()
-                )
+                                        // All other requests require authentication
+                                        .anyRequest()
+                                        .authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable());
 
@@ -53,23 +64,26 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        UserDetails user = User.builder()
-                .username("user")
-                .password(passwordEncoder().encode("password"))
-                .roles("USER")
-                .build();
+        UserDetails user =
+                User.builder()
+                        .username("user")
+                        .password(passwordEncoder().encode("password"))
+                        .roles("USER")
+                        .build();
 
-        UserDetails manager = User.builder()
-                .username("manager")
-                .password(passwordEncoder().encode("password"))
-                .roles("MANAGER")
-                .build();
+        UserDetails manager =
+                User.builder()
+                        .username("manager")
+                        .password(passwordEncoder().encode("password"))
+                        .roles("MANAGER")
+                        .build();
 
-        UserDetails admin = User.builder()
-                .username("admin")
-                .password(passwordEncoder().encode("password"))
-                .roles("ADMIN")
-                .build();
+        UserDetails admin =
+                User.builder()
+                        .username("admin")
+                        .password(passwordEncoder().encode("password"))
+                        .roles("ADMIN")
+                        .build();
 
         return new InMemoryUserDetailsManager(user, manager, admin);
     }
